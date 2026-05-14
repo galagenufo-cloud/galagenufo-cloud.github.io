@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GALAGENUFO — Все услуги и цены</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;--s1:#101010;--s2:#161616;--b1:#222;--b2:#333;--b3:#444;
+  --text:#e8e4dc;--muted:#555;--dim:#888;
+  --D:'Bebas Neue',sans-serif;--B:'Inter',sans-serif;--M:'Space Mono',monospace;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--B);padding-bottom:5rem}
+
+.hero{padding:3rem 1.5rem 2.5rem;border-bottom:1px solid var(--b1);position:relative;overflow:hidden}
+.hero::after{content:'GPS';position:absolute;right:-20px;top:-40px;font-family:var(--D);font-size:260px;color:rgba(255,255,255,0.015);pointer-events:none;line-height:1}
+.hero-tag{font-family:var(--M);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:.6rem}
+h1{font-family:var(--D);font-size:clamp(2.8rem,9vw,6rem);line-height:.88;letter-spacing:.02em;margin-bottom:.6rem}
+h1 em{font-style:normal;color:var(--dim)}
+.hero-sub{font-family:var(--M);font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem}
+
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:1rem}
+.nav a{font-family:var(--M);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border:1px solid var(--b2);color:var(--muted);text-decoration:none;transition:all .2s}
+.nav a:hover{border-color:var(--b3);color:var(--text)}
+
+.wrap{max-width:880px;margin:0 auto;padding:2rem 1.5rem}
+
+.section-label{font-family:var(--M);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:1.2rem;padding-bottom:8px;border-bottom:1px solid var(--b1)}
+
+.cat-title{font-family:var(--D);font-size:2.5rem;letter-spacing:.03em;margin-bottom:1.5rem;line-height:1}
+.cat-title em{font-style:normal;color:var(--dim)}
+
+.service-card{background:var(--s1);border:1px solid var(--b1);margin-bottom:10px;overflow:hidden}
+.service-card.hot{border-color:#333}
+
+.sc-head{display:flex;align-items:flex-start;justify-content:space-between;padding:16px 18px;gap:1rem}
+.sc-left{flex:1}
+.sc-name{font-family:var(--D);font-size:1.35rem;letter-spacing:.04em;line-height:1;margin-bottom:4px}
+.sc-desc{font-size:13px;color:var(--dim);line-height:1.6;margin-top:5px}
+.sc-price{text-align:right;flex-shrink:0}
+.sc-amount{font-family:var(--D);font-size:1.65rem;letter-spacing:.02em;line-height:1;white-space:nowrap}
+.sc-from{font-family:var(--M);font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+
+.sc-body{padding:0 18px 14px;border-top:1px solid var(--b1)}
+.sc-includes{list-style:none;margin-top:10px}
+.sc-includes li{font-size:13px;color:#999;padding:3px 0;padding-left:16px;position:relative;line-height:1.5}
+.sc-includes li::before{content:'—';position:absolute;left:0;color:var(--muted)}
+
+.sc-tag{display:inline-block;font-family:var(--M);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--b2);color:var(--muted);margin-top:10px;margin-right:4px}
+.sc-tag.accent{border-color:#444;color:#aaa}
+
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{font-family:var(--M);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--b1);color:var(--muted)}
+
+.divider{height:1px;background:var(--b1);margin:3rem 0}
+
+.note-box{background:var(--s1);border:1px solid var(--b1);border-left:2px solid var(--b3);padding:14px 18px;margin-bottom:10px}
+.note-title{font-family:var(--M);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.note-text{font-size:13px;color:#888;line-height:1.7}
+
+/* CTA */
+.cta-block{background:var(--s1);border:1px solid var(--b2);padding:2.5rem 1.5rem;text-align:center;margin-top:3rem;position:relative;overflow:hidden}
+.cta-block::before{content:'GALA';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--D);font-size:200px;color:rgba(255,255,255,0.015);pointer-events:none;white-space:nowrap}
+.cta-title{font-family:var(--D);font-size:clamp(2rem,6vw,3.5rem);letter-spacing:.05em;margin-bottom:.5rem;position:relative}
+.cta-sub{font-family:var(--M);font-size:11px;color:var(--muted);letter-spacing:.1em;margin-bottom:1.5rem;position:relative}
+.btn-vk{display:inline-block;background:#fff;color:#000;font-family:var(--D);font-size:1.1rem;letter-spacing:.1em;padding:14px 40px;text-decoration:none;transition:opacity .15s,transform .1s;position:relative}
+.btn-vk:hover{opacity:.9;transform:scale(.99)}
+.btn-vk::after{content:'→';margin-left:8px}
+
+footer{margin-top:3rem;text-align:center;font-family:var(--M);font-size:10px;color:#1a1a1a;letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-tag">// все услуги и цены · 2025</p>
+  <h1>GALAGEN<br>UFO<br><em>SERVICES</em></h1>
+  <p class="hero-sub">AI-креатор · маскоты · карточки товаров · контент · физлица</p>
+  <nav class="nav">
+    <a href="#mascot">Маскоты</a>
+    <a href="#animation">Анимация</a>
+    <a href="#content">AI-контент</a>
+    <a href="#cards">Карточки WB/Ozon</a>
+    <a href="#photo">Фотосессия</a>
+    <a href="#personal">Для физлиц</a>
+    <a href="#cta">Заказать</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <!-- ======= МАСКОТЫ ======= -->
+  <div id="mascot" style="padding-top:1rem">
+    <p class="section-label">// 01 · маскот и бренд-персонаж</p>
+    <div class="cat-title">МАСКОТ<br><em>& ПЕРСОНАЖ</em></div>
+
+    <div class="service-card hot">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Маскот под готовое ТЗ</div>
+          <div class="sc-desc">У тебя есть чёткое понимание персонажа — я воплощаю. Без разработки концепции с нуля.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">25 000 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>Финальный персонаж в 3–5 ракурсах</li>
+          <li>5–8 эмоций и поз</li>
+          <li>Цветовая палитра персонажа</li>
+          <li>Character sheet для дальнейшего использования</li>
+          <li>До 10 правок за весь проект</li>
+          <li>Финальные файлы PNG с прозрачным фоном</li>
+          <li>Срок: 5–7 рабочих дней</li>
+        </ul>
+        <span class="sc-tag accent">нужно готовое ТЗ</span>
+        <span class="sc-tag accent">популярное</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Маскот с нуля + история бренда</div>
+          <div class="sc-desc">Приходишь с идеей или нишей — я разрабатываю концепцию, характер, историю и визуал.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">55 000 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>Бриф и анализ бренда</li>
+          <li>Разработка концепции и характера персонажа</li>
+          <li>История бренда и персонажа (текстовый документ)</li>
+          <li>Полный character design пакет</li>
+          <li>Цветовая система и материалы</li>
+          <li>Идеи для мерча и интеграции в интерфейс</li>
+          <li>До 5 правок за весь проект</li>
+          <li>Финальные файлы PNG + PDF-презентация</li>
+          <li>Срок: 10–14 рабочих дней</li>
+        </ul>
+        <span class="sc-tag">полный пакет</span>
+        <span class="sc-tag">от идеи до результата</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======= АНИМАЦИЯ ======= -->
+  <div id="animation">
+    <p class="section-label">// 02 · анимация персонажа</p>
+    <div class="cat-title">АНИМА<br><em>ЦИЯ</em></div>
+
+    <div class="service-card">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Анимация маскота · 1 сцена</div>
+          <div class="sc-desc">Одна анимированная сцена с персонажем — для сайта, соцсетей, опенинга.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">12 000 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>Длительность до 8–10 секунд</li>
+          <li>Форматы MP4, вертикаль 9:16 или горизонталь 16:9</li>
+          <li>До 3 правок</li>
+          <li>Срок: 3–5 рабочих дней</li>
+        </ul>
+        <span class="sc-tag">только при наличии готового персонажа</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======= AI КОНТЕНТ ======= -->
+  <div id="content">
+    <p class="section-label">// 03 · AI-контент для соцсетей</p>
+    <div class="cat-title">AI<br><em>КОНТЕНТ</em></div>
+
+    <div class="service-card">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">AI-изображения · пакет</div>
+          <div class="sc-desc">Серия изображений в едином стиле для бренда, продукта или личного аккаунта.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">8 000 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>10 финальных изображений в едином стиле</li>
+          <li>Разработка визуального направления</li>
+          <li>До 5 правок по стилю</li>
+          <li>Финальные файлы JPG / PNG</li>
+          <li>Срок: 3–4 рабочих дня</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">AI-видео / Reels · 1 ролик</div>
+          <div class="sc-desc">Короткий AI-видеоролик для Reels, TikTok, Shorts или презентации.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">10 000 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>Длительность до 30 секунд</li>
+          <li>Сценарий и раскадровка</li>
+          <li>Генерация + монтаж + музыка</li>
+          <li>Формат 9:16</li>
+          <li>До 3 правок</li>
+          <li>Срок: 4–6 рабочих дней</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-card hot">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Контент-пакет · месяц</div>
+          <div class="sc-desc">Полный пакет на месяц: изображения + видео + тексты в едином стиле.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">30 000 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>20 изображений для постов и сторис</li>
+          <li>4 коротких AI-видео</li>
+          <li>Единая визуальная система</li>
+          <li>Тексты для каждого поста</li>
+          <li>Срок: 10–12 рабочих дней</li>
+        </ul>
+        <span class="sc-tag accent">выгодно</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======= КАРТОЧКИ ======= -->
+  <div id="cards">
+    <p class="section-label">// 04 · карточки для WB и Ozon</p>
+    <div class="cat-title">КАРТОЧКИ<br><em>WB / OZON</em></div>
+
+    <div class="service-card hot">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Карточка товара · Формат А</div>
+          <div class="sc-desc">Есть готовые фото товара — делаю полную карточку с инфографикой и текстами.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">3 500 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>До 5 слайдов карточки</li>
+          <li>Дизайн под стиль бренда или нейтральный</li>
+          <li>Все тексты: заголовок, УТП, характеристики</li>
+          <li>Адаптация под формат WB / Ozon</li>
+          <li>До 3 правок · Срок: 2–3 рабочих дня</li>
+        </ul>
+        <span class="sc-tag accent">нужны готовые фото</span>
+        <div class="badge-row">
+          <span class="badge">косметика</span>
+          <span class="badge">украшения</span>
+          <span class="badge">одежда</span>
+          <span class="badge">дом</span>
+          <span class="badge">электроника</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Пакет 5 карточек · Формат А</div>
+          <div class="sc-desc">Серия для одного магазина — единый стиль, экономия на объёме.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">15 000 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>5 полных карточек (до 5 слайдов каждая)</li>
+          <li>Единая визуальная система магазина</li>
+          <li>Все тексты под каждый товар</li>
+          <li>До 5 правок · Срок: 5–7 рабочих дней</li>
+        </ul>
+        <span class="sc-tag accent">выгоднее на 15%</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Карточка товара · Формат Б</div>
+          <div class="sc-desc">Прислал фото с телефона — делаю AI-фотосессию товара + полную карточку.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">6 000 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>AI-обработка фото → студийный вид</li>
+          <li>2–3 варианта среды / фона на выбор</li>
+          <li>До 5 слайдов карточки с инфографикой</li>
+          <li>Все тексты · До 3 правок · Срок: 3–4 дня</li>
+        </ul>
+        <span class="sc-tag">фото с телефона = ок</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Пакет 5 карточек · Формат Б</div>
+          <div class="sc-desc">Пять товаров с телефона — пять профессиональных карточек.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">25 000 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>AI-фотосессия для каждого товара</li>
+          <li>5 полных карточек с инфографикой и текстами</li>
+          <li>Единый стиль · До 5 правок · Срок: 7–10 дней</li>
+        </ul>
+        <span class="sc-tag accent">выгоднее на 17%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======= ФОТОСЕССИЯ ======= -->
+  <div id="photo">
+    <p class="section-label">// 05 · AI-фотосессия товара</p>
+    <div class="cat-title">PRODUCT<br><em>PHOTO</em></div>
+
+    <div class="service-card">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Предметная съёмка · 1 товар</div>
+          <div class="sc-desc">Товар на нейтральном фоне, студийный свет, несколько ракурсов.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">2 500 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>5 финальных фото в разных ракурсах</li>
+          <li>Нейтральный или брендовый фон</li>
+          <li>До 2 правок · Срок: 1–2 рабочих дня</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-card hot">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Lifestyle-съёмка · 1 товар</div>
+          <div class="sc-desc">Товар в атмосферной среде — левитация, ингредиенты, сплэши, интерьер.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">4 500 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>3–5 финальных lifestyle-фото</li>
+          <li>Концепция сцены под товар</li>
+          <li>До 3 правок · Срок: 2–3 рабочих дня</li>
+        </ul>
+        <span class="sc-tag accent">топовый уровень</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Hero Shot · главное фото</div>
+          <div class="sc-desc">Одно сильное фото которое останавливает скролл. Для первого слайда или рекламы.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">3 000 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>1 финальное hero-фото высокого разрешения</li>
+          <li>3 варианта концепции на выбор</li>
+          <li>До 3 правок · Срок: 1–2 рабочих дня</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ======= ФИЗЛИЦА ======= -->
+  <div id="personal">
+    <p class="section-label">// 06 · для физлиц · быстрые генерации</p>
+    <div class="cat-title">ДЛЯ<br><em>СЕБЯ</em></div>
+
+    <div class="service-card">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Фото-тренд</div>
+          <div class="sc-desc">Сделай меня в стиле action figure / аниме / Барби / глиняная кукла / любой тренд.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">500 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>1 финальное фото в выбранном стиле</li>
+          <li>Пакет 3 фото в разных стилях — 1 500 ₽</li>
+          <li>Нужно прислать чёткое своё фото</li>
+          <li>Срок: в течение дня</li>
+        </ul>
+        <span class="sc-tag">быстро</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Видео-тренд</div>
+          <div class="sc-desc">Трендовый короткий ролик с тобой или персонажем для Reels, TikTok, Shorts.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">1 500 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>Ролик до 15 секунд · Формат 9:16</li>
+          <li>Нужно прислать своё фото или видео</li>
+          <li>Срок: 1–2 рабочих дня</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="sc-head">
+        <div class="sc-left">
+          <div class="sc-name">Мем / просто картинка</div>
+          <div class="sc-desc">Разовая генерация — мем, открытка, смешная картинка, просто идея.</div>
+        </div>
+        <div class="sc-price">
+          <div class="sc-from">от</div>
+          <div class="sc-amount">300 ₽</div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <ul class="sc-includes">
+          <li>1 финальное изображение</li>
+          <li>Пакет 5 штук — 1 200 ₽</li>
+          <li>Срок: в течение нескольких часов</li>
+        </ul>
+        <span class="sc-tag">самое быстрое</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- УСЛОВИЯ -->
+  <p class="section-label">// важно знать</p>
+
+  <div class="note-box">
+    <div class="note-title">Предоплата</div>
+    <div class="note-text">Маскоты, карточки, контент — 50% предоплата при старте. Остаток после сдачи. Физлица (мемы, тренды) — 100% предоплата, результат в течение дня.</div>
+  </div>
+
+  <div class="note-box">
+    <div class="note-title">Правки</div>
+    <div class="note-text">Количество правок фиксируется до старта. Дополнительные правки сверх пакета — 1 500 ₽ за итерацию.</div>
+  </div>
+
+  <div class="note-box">
+    <div class="note-title">Что нужно прислать</div>
+    <div class="note-text">Для карточек: фото товара + название, характеристики, УТП. Для маскота: описание или бриф. Для физлиц: чёткое фото + описание что хочешь.</div>
+  </div>
+
+  <div class="note-box">
+    <div class="note-title">Что не делаю</div>
+    <div class="note-text">Не берусь без брифа. Не работаю без предоплаты. Не делаю бесконечные правки по устной договорённости.</div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-block" id="cta">
+    <div class="cta-title">ОБСУДИТЬ ПРОЕКТ</div>
+    <div class="cta-sub">// напишите — отвечу быстро · @galagenufo</div>
+    <a href="https://vk.com/gim238567661" target="_blank" class="btn-vk">НАПИСАТЬ В ВК</a>
+  </div>
+
+</div>
+
+<footer>GALAGENUFO · AI CREATOR · 2025</footer>
+
+</body>
+</html>
